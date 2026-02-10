@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI ATS Resume Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">AI ATS Resume Analyzer</div>
+      <div class="subtitle">Quickly compare resume vs job description — see missing keywords and ATS score</div>
+    </header>
+
+    <div class="content">
+      <div class="editors">
+        <div class="card pane">
+          <div class="pane-header">Resume</div>
+          <textarea id="resume" placeholder="Paste resume text here..."></textarea>
+        </div>
+        <div class="card pane">
+          <div class="pane-header">Job Description</div>
+          <textarea id="jd" placeholder="Paste job description here..."></textarea>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="analyzeBtn" class="btn primary">Analyze</button>
+        <button id="clearBtn" class="btn">Clear</button>
+      </div>
+
+      <div id="results" class="card results hidden">
+        <div class="results-grid">
+          <div class="score">
+            <div class="score-label">ATS Score</div>
+            <div id="score" class="score-value">-</div>
+            <div class="score-sub">
+              <div class="score-sub-label">Agent ATS</div>
+              <div id="agentScore" class="score-sub-value">-</div>
+            </div>
+          </div>
+          <div class="keywords">
+            <div class="kw-header">Matched Keywords</div>
+            <pre id="matched" class="kw-list">-</pre>
+            <div class="kw-header">Missing Keywords</div>
+            <pre id="missing" class="kw-list">-</pre>
+            <div id="agentSummary" class="agent-summary" style="margin-top:12px; display:none;"></div>
+          </div>
+          <div class="recommendations">
+            <div class="kw-header">Recommendations</div>
+            <ul id="recs" class="rec-list"></ul>
+          </div>
+        </div>
+
+        <div id="profileSection" class="card profile hidden" style="margin-top: 20px;">
+          <h2 id="profileName">Profile</h2>
+          <div id="profileContent"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

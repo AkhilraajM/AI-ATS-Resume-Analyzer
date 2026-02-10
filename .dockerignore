@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.git/
+*.log
+Dockerfile
+node_modules/
+dist/
+build/
